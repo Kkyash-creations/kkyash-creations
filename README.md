@@ -2,7 +2,7 @@
 
 A dependency-free static website built with HTML, CSS and vanilla JavaScript.
 
-Open `index.html` directly in a modern browser. No installation, backend or build is required. Upload `index.html`, `styles.css` and `script.js` together to any static host.
+Open `index.html` directly in a modern browser. No installation, backend or build is required. Upload `index.html`, `styles.css`, `script.js` and the `assets/` folder together to any static host.
 
 ## Contact configuration
 
