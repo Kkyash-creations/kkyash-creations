@@ -1,0 +1,36 @@
+// Dependency-free interaction smoke test. Run: node verify.cjs
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+class Element {
+  constructor() { this.children=[]; this.dataset={}; this.listeners={}; this.attributes={}; this.value=''; this.hidden=false; this.style={setProperty(){}}; this.classList={toggle(){},remove(){}}; }
+  append(...nodes) { this.children.push(...nodes); }
+  setAttribute(k,v) { this.attributes[k]=v; }
+  getAttribute(k) { return this.attributes[k]; }
+  addEventListener(k,v) { this.listeners[k]=v; }
+  querySelectorAll() { return this.children; }
+  reportValidity() { return Number(elements['#quantity'].value)>=1; }
+  showModal() { this.open=true; }
+  focus() {} select() {}
+}
+const html=fs.readFileSync('index.html','utf8');
+const elements=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>['#'+m[1],new Element()]));
+elements['#quantity'].value='1'; elements['#product'].value='0';
+const filters=['all','magnets','badges','acrylic'].map(category=>{const e=new Element();e.dataset.filter=category;return e;});
+const groups={'[data-filter]':filters,'[data-instagram]':[new Element()],'[data-whatsapp]':[new Element()]};
+const opened=[];
+const context=vm.createContext({document:{querySelector:s=>{assert.ok(elements[s],s);return elements[s];},querySelectorAll:s=>groups[s]||[],createElement:()=>new Element(),addEventListener(){}},window:{open:(...args)=>opened.push(args),isSecureContext:false},navigator:{},Date,encodeURIComponent});
+vm.runInContext(fs.readFileSync('script.js','utf8'),context);
+const cards=elements['#product-grid'].children;
+assert.equal(cards.length,9); assert.equal(elements['#product'].children.length,9);
+for(const [index,expected] of [[1,3],[2,4],[3,2],[0,9]]){filters[index].listeners.click();assert.equal(cards.filter(c=>!c.hidden).length,expected);}
+elements['#search'].value='Telugu';elements['#search'].listeners.input();assert.equal(cards.filter(c=>!c.hidden).length,1);
+elements['#search'].value='no-such-product';elements['#search'].listeners.input();assert.equal(elements['#empty'].hidden,false);
+cards.forEach((card,index)=>{const actions=card.children[1].children[3].children;const url=new URL(actions[0].href);assert.equal(url.pathname,'/917095697211');assert.ok(url.searchParams.get('text').includes(elements['#product'].children[index].textContent));actions[1].listeners.click();assert.ok(elements['#instagram-message'].value.includes(elements['#product'].children[index].textContent));});
+elements['#product'].value='8';elements['#quantity'].value='12';elements['#notes'].value='Photos & gifts 🎁';elements['#order-form'].listeners.submit({preventDefault(){}});
+const message=new URL(opened[0][0]).searchParams.get('text');assert.ok(message.includes('Quantity: 12'));assert.ok(message.includes('Photos & gifts 🎁'));assert.ok(message.includes('Acrylic Magnets 4" x 6"'));
+elements['#quantity'].value='0';elements['#order-form'].listeners.submit({preventDefault(){}});assert.equal(opened.length,1);
+elements['#menu'].listeners.click();assert.equal(elements['#menu'].attributes['aria-expanded'],'true');
+for(const match of html.matchAll(/href="#([^"]+)"/g))assert.ok(elements['#'+match[1]],`Missing anchor ${match[1]}`);
+for(const file of ['styles.css','script.js'])assert.ok(fs.existsSync(file));
+console.log('Passed: 9 products, category counts, search/empty state, 9 WhatsApp messages, 9 Instagram messages, inquiry encoding, quantity guard, mobile menu and section anchors.');
