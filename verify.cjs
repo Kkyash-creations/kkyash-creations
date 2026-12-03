@@ -26,9 +26,24 @@ assert.equal(cards.length,9); assert.equal(elements['#product'].children.length,
 for(const [index,expected] of [[1,3],[2,4],[3,2],[0,9]]){filters[index].listeners.click();assert.equal(cards.filter(c=>!c.hidden).length,expected);}
 elements['#search'].value='Telugu';elements['#search'].listeners.input();assert.equal(cards.filter(c=>!c.hidden).length,1);
 elements['#search'].value='no-such-product';elements['#search'].listeners.input();assert.equal(elements['#empty'].hidden,false);
-cards.forEach((card,index)=>{const actions=card.children[1].children[3].children;const url=new URL(actions[0].href);assert.equal(url.pathname,'/917095697211');assert.ok(url.searchParams.get('text').includes(elements['#product'].children[index].textContent));actions[1].listeners.click();assert.ok(elements['#instagram-message'].value.includes(elements['#product'].children[index].textContent));});
+const expectedPrices=[undefined,undefined,59,59,59,69,undefined,129,229];
+cards.forEach((card,index)=>{
+  const body=card.children[1]; const name=body.children[0].textContent;
+  const actions=body.children[3].children;const url=new URL(actions[0].href);
+  assert.equal(url.pathname,'/917095697211');assert.ok(url.searchParams.get('text').includes(name));
+  actions[1].listeners.click();assert.ok(elements['#instagram-message'].value.includes(name));
+  const price=expectedPrices[index];
+  if(price === undefined){assert.equal(body.children.length,4);assert.ok(!url.searchParams.get('text').includes('Per unit price:'));}
+  else {
+    const formatted=`₹${price.toFixed(2)}`;
+    assert.equal(body.children[4].textContent,`${formatted} / unit`);
+    assert.ok(elements['#product'].children[index].textContent.includes(`${formatted} per unit`));
+    assert.ok(url.searchParams.get('text').includes(`Per unit price: ${formatted}`));
+    assert.ok(elements['#instagram-message'].value.includes(`Per unit price: ${formatted}`));
+  }
+});
 elements['#product'].value='8';elements['#quantity'].value='12';elements['#notes'].value='Photos & gifts 🎁';elements['#order-form'].listeners.submit({preventDefault(){}});
-const message=new URL(opened[0][0]).searchParams.get('text');assert.ok(message.includes('Quantity: 12'));assert.ok(message.includes('Photos & gifts 🎁'));assert.ok(message.includes('Acrylic Magnets 4" x 6"'));
+const message=new URL(opened[0][0]).searchParams.get('text');assert.ok(message.includes('Quantity: 12'));assert.ok(message.includes('Photos & gifts 🎁'));assert.ok(message.includes('Acrylic Magnets 4" x 6"'));assert.ok(message.includes('Per unit price: ₹229.00'));
 elements['#quantity'].value='0';elements['#order-form'].listeners.submit({preventDefault(){}});assert.equal(opened.length,1);
 elements['#menu'].listeners.click();assert.equal(elements['#menu'].attributes['aria-expanded'],'true');
 for(const match of html.matchAll(/href="#([^"]+)"/g))assert.ok(elements['#'+match[1]],`Missing anchor ${match[1]}`);

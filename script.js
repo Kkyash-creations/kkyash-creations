@@ -15,6 +15,17 @@ const products = [
   ['Acrylic Magnets 2.5" x 3.5"','acrylic','Glossy, crystal-clear acrylic magnets in a pocket/trading-card proportion for vibrant gifts.','Personalised photos & artwork · A little keepsake','acrylic','✿','bloom with joy','#e1e8e2','#adc5b7','#35594e'],
   ['Acrylic Magnets 4" x 6"','acrylic','Statement large-format glossy acrylic magnets for portrait photos, milestones, and bold display.','Your favourite portraits & milestones','acrylic','♡','our little story','#eee2df','#d6b4ac','#754d47']
 ];
+// Confirmed per-unit prices in INR. Products without a supplied price stay unpriced.
+const unitPrices = {
+  '58mm Circle Magnets': 59,
+  '58mm Circle Badges': 59,
+  '58mm Circle Keychains': 59,
+  'Square Magnets 2" x 2"': 69,
+  'Acrylic Magnets 2.5" x 3.5"': 129,
+  'Acrylic Magnets 4" x 6"': 229
+};
+const formatPrice = price => `₹${price.toFixed(2)}`;
+const priceMessage = name => unitPrices[name] === undefined ? '' : `\nPer unit price: ${formatPrice(unitPrices[name])}\n`;
 const instagramUrl = `https://www.instagram.com/${REPLACE_WITH_INSTAGRAM_HANDLE}/`;
 const whatsappUrl = message => `https://wa.me/${REPLACE_WITH_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 document.querySelectorAll('[data-instagram]').forEach(link => { link.href = instagramUrl; });
@@ -30,7 +41,8 @@ function showInstagram(message) {
   dialog.showModal();
 }
 products.forEach(([name,category,description,note,shape,motif,words,tile,piece,ink],index) => {
-  const option = document.createElement('option'); option.value = String(index); option.textContent = name; select.append(option);
+  const price = unitPrices[name];
+  const option = document.createElement('option'); option.value = String(index); option.textContent = name + (price === undefined ? '' : ` — ${formatPrice(price)} per unit`); select.append(option);
   const card = document.createElement('article'); card.className = 'card'; card.dataset.category = category; card.dataset.search = `${name} ${description}`.toLowerCase();
   const art = document.createElement('div'); art.className = 'product-art'; art.setAttribute('aria-hidden','true'); art.style.setProperty('--tile',tile); art.style.setProperty('--piece',piece); art.style.setProperty('--ink',ink);
   art.innerHTML = `<span class="tag">${category === 'acrylic' ? 'Acrylic collection' : 'Make it personal'}</span><div class="piece ${shape}"><span class="motif">${motif}</span>${words}<small>KKYASH CREATIONS</small></div>`;
@@ -39,10 +51,15 @@ products.forEach(([name,category,description,note,shape,motif,words,tile,piece,i
   const text = document.createElement('p'); text.textContent = description;
   const custom = document.createElement('span'); custom.className = 'note'; custom.textContent = note;
   const actions = document.createElement('div'); actions.className = 'card-actions';
-  const message = `Hello KKYASH creations! I would like to order ${name}. Please share customisation options, pricing and delivery details.`;
+  const message = `Hello KKYASH creations! I would like to order ${name}.${priceMessage(name)} Please share customisation options, ${price === undefined ? 'pricing' : 'final pricing'} and delivery details.`;
   const whatsapp = document.createElement('a'); whatsapp.className = 'button'; whatsapp.textContent = 'Order via WhatsApp'; whatsapp.href = whatsappUrl(message); whatsapp.target = '_blank'; whatsapp.rel = 'noopener noreferrer'; whatsapp.setAttribute('aria-label',`Order ${name} via WhatsApp`);
   const instagram = document.createElement('button'); instagram.type = 'button'; instagram.className = 'button outline'; instagram.textContent = 'Order via Instagram'; instagram.setAttribute('aria-label',`Order ${name} via Instagram`); instagram.addEventListener('click',() => showInstagram(message));
-  actions.append(whatsapp,instagram); body.append(title,text,custom,actions); card.append(art,body); grid.append(card);
+  actions.append(whatsapp,instagram); body.append(title,text,custom,actions);
+  if (price !== undefined) {
+    const pricing = document.createElement('div'); pricing.className = 'product-price'; pricing.textContent = `${formatPrice(price)} / unit`;
+    body.append(pricing);
+  }
+  card.append(art,body); grid.append(card);
 });
 let currentFilter = 'all';
 function filterProducts() {
@@ -57,7 +74,10 @@ document.querySelectorAll('[data-filter]').forEach(button => button.addEventList
 }));
 document.querySelector('#search').addEventListener('input',filterProducts);
 const orderForm = document.querySelector('#order-form');
-function buildMessage() { return `Hello KKYASH creations! I'd like to inquire about an order.\n\nProduct: ${products[Number(select.value)][0]}\nQuantity: ${document.querySelector('#quantity').value}\nCustom notes: ${document.querySelector('#notes').value.trim() || 'To discuss in chat'}\n\nPlease share pricing, design preview and delivery details.`; }
+function buildMessage() {
+  const name = products[Number(select.value)][0];
+  return `Hello KKYASH creations! I'd like to inquire about an order.\n\nProduct: ${name}${priceMessage(name)}\nQuantity: ${document.querySelector('#quantity').value}\nCustom notes: ${document.querySelector('#notes').value.trim() || 'To discuss in chat'}\n\nPlease share final pricing, design preview and delivery details.`;
+}
 orderForm.addEventListener('submit',event => { event.preventDefault(); if(orderForm.reportValidity()) window.open(whatsappUrl(buildMessage()),'_blank','noopener,noreferrer'); });
 document.querySelector('#instagram-order').addEventListener('click',() => { if(orderForm.reportValidity()) showInstagram(buildMessage()); });
 document.querySelector('#copy-message').addEventListener('click',async () => {
