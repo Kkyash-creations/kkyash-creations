@@ -5,13 +5,10 @@
 const REPLACE_WITH_WHATSAPP_NUMBER = '917095697211';
 const REPLACE_WITH_INSTAGRAM_HANDLE = 'kkyashcreations';
 const products = [
-  ['44mm Circle Magnets','magnets','Compact circular fridge magnets ideal for mini photo sets, quotes, and bulk gifting.','Custom photos & quotes · Made for gifting','round','✿','little joys','#ede7dc','#e2b5a0','#853f30'],
-  ['44mm Circle Badges','badges','Lightweight pin-back badges great for events, team giveaways, and creative keepsakes.','Your design · Event & team gifting','round','✳','a little happy','#e9ecd9','#c7d2ad','#3e5b42'],
   ['58mm Circle Magnets','magnets','Classic larger circular fridge magnets with bold visual impact for photos and art.','Custom photos & artwork · Gifting ideas','round','☀','hello, sunshine','#f3e9cf','#efd383','#815328'],
   ['58mm Circle Badges','badges','Standard event & party pin badges with high-visibility front faces.','Personalised for your party or event','round','♡','good together','#efdfd8','#d8937f','#653b34'],
   ['58mm Circle Keychains','badges','Double-sided or front-graphic circular keychains for everyday carry and return gifts.','Your photo, name or graphic · Return gifts','keychain','k.','one of a kind','#dfe8e4','#1a434e','#f0d2a2'],
   ['Square Magnets 2" x 2"','magnets','Crisp 2" x 2" square magnets for photo grids, modern decor, and English, Telugu and Hindi alphabet learning sets.','Custom photo grids & little learning sets','square','A ఆ','a world of wonder','#e9e5d9','#d5dcc1','#425d4d'],
-  ['Square Badges 2" x 2"','badges','Modern square pin badges for events, brand promotions, and collectors.','Your artwork or branding · Bulk gifting','square','✦','make your mark','#ede2d8','#dcb38c','#67492e'],
   ['Acrylic Magnets 2.5" x 3.5"','acrylic','Glossy, crystal-clear acrylic magnets in a pocket/trading-card proportion for vibrant gifts.','Personalised photos & artwork · A little keepsake','acrylic','✿','bloom with joy','#e1e8e2','#adc5b7','#35594e'],
   ['Acrylic Magnets 4" x 6"','acrylic','Statement large-format glossy acrylic magnets for portrait photos, milestones, and bold display.','Your favourite portraits & milestones','acrylic','♡','our little story','#eee2df','#d6b4ac','#754d47']
 ];
