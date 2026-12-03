@@ -24,6 +24,14 @@ const unitPrices = {
   'Acrylic Magnets 2.5" x 3.5"': 129,
   'Acrylic Magnets 4" x 6"': 229
 };
+const productImages = {
+  '58mm Circle Magnets': 'assets/products/58mm-circle-magnet.png',
+  '58mm Circle Badges': 'assets/products/58mm-circle-badge.png',
+  '58mm Circle Keychains': 'assets/products/58mm-circle-keychain.png',
+  'Square Magnets 2" x 2"': 'assets/products/square-magnet-2x2.png',
+  'Acrylic Magnets 2.5" x 3.5"': 'assets/products/acrylic-magnet-2-5x3-5.png',
+  'Acrylic Magnets 4" x 6"': 'assets/products/acrylic-magnet-4x6.png'
+};
 const formatPrice = price => `₹${price.toFixed(2)}`;
 const priceMessage = name => unitPrices[name] === undefined ? '' : `\nPer unit price: ${formatPrice(unitPrices[name])}\n`;
 const instagramUrl = `https://www.instagram.com/${REPLACE_WITH_INSTAGRAM_HANDLE}/`;
@@ -44,8 +52,15 @@ products.forEach(([name,category,description,note,shape,motif,words,tile,piece,i
   const price = unitPrices[name];
   const option = document.createElement('option'); option.value = String(index); option.textContent = name + (price === undefined ? '' : ` — ${formatPrice(price)} per unit`); select.append(option);
   const card = document.createElement('article'); card.className = 'card'; card.dataset.category = category; card.dataset.search = `${name} ${description}`.toLowerCase();
-  const art = document.createElement('div'); art.className = 'product-art'; art.setAttribute('aria-hidden','true'); art.style.setProperty('--tile',tile); art.style.setProperty('--piece',piece); art.style.setProperty('--ink',ink);
-  art.innerHTML = `<span class="tag">${category === 'acrylic' ? 'Acrylic collection' : 'Make it personal'}</span><div class="piece ${shape}"><span class="motif">${motif}</span>${words}<small>KKYASH CREATIONS</small></div>`;
+  const art = document.createElement('div'); art.className = 'product-art'; art.style.setProperty('--tile',tile); art.style.setProperty('--piece',piece); art.style.setProperty('--ink',ink);
+  if (productImages[name]) {
+    art.className += ' product-photo';
+    const image = document.createElement('img'); image.src = productImages[name]; image.alt = `${name} with KKYASH creations branding`; image.width = 1254; image.height = 1254; image.loading = 'lazy'; image.decoding = 'async';
+    art.append(image);
+  } else {
+    art.setAttribute('aria-hidden','true');
+    art.innerHTML = `<span class="tag">${category === 'acrylic' ? 'Acrylic collection' : 'Make it personal'}</span><div class="piece ${shape}"><span class="motif">${motif}</span>${words}<small>KKYASH CREATIONS</small></div>`;
+  }
   const body = document.createElement('div'); body.className = 'card-body';
   const title = document.createElement('h3'); title.textContent = name;
   const text = document.createElement('p'); text.textContent = description;
