@@ -14,7 +14,7 @@ No prices, discounts, delivery promises or testimonials have been invented. Six 
 
 ## Verification
 
-The catalog has two categories: **Personalised Keepsakes** (six existing products) and **Stickers** (customised book, laptop, and car/bike stickers). Sticker prices, sizes and material specifications have not been supplied; customers can inquire in chat. Sticker artwork is illustrative CSS. All nine products are available in the order builder.
+The catalog has two categories: **Personalised Keepsakes** (six existing products) and **Stickers** (customised book, laptop, and car/bike stickers). Sticker prices, sizes and material specifications have not been supplied; customers can inquire in chat. Sticker images are temporary AI-generated illustrative mockups, labelled on the cards, rather than final product photographs. All nine products are available in the order builder.
 
 Run `node --check script.js`, `node verify.cjs` and `git diff --check`.
 

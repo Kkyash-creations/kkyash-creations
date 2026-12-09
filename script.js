@@ -30,7 +30,10 @@ const productImages = {
   '58mm Circle Keychains': 'assets/products/58mm-circle-keychain.png',
   'Square Magnets 2 x 2 inches': 'assets/products/square-magnet-2x2.png',
   'Acrylic Magnets 2.5 x 3.5 inches': 'assets/products/acrylic-magnet-2-5x3-5.png',
-  'Acrylic Magnets 4 x 6 inches': 'assets/products/acrylic-magnet-4x6.png'
+  'Acrylic Magnets 4 x 6 inches': 'assets/products/acrylic-magnet-4x6.png',
+  'Customised Book Stickers': 'assets/products/book-stickers.png',
+  'Customised Laptop Stickers': 'assets/products/laptop-stickers.png',
+  'Customised Car & Bike Stickers': 'assets/products/car-bike-stickers.png'
 };
 const formatPrice = price => `₹${price.toFixed(2)}`;
 const priceMessage = name => unitPrices[name] === undefined ? '' : `\nPer unit price: ${formatPrice(unitPrices[name])}\n`;
@@ -55,8 +58,11 @@ products.forEach(([name,category,description,note,shape,motif,words,tile,piece,i
   const art = document.createElement('div'); art.className = 'product-art'; art.style.setProperty('--tile',tile); art.style.setProperty('--piece',piece); art.style.setProperty('--ink',ink);
   if (productImages[name]) {
     art.className += ' product-photo';
-    const image = document.createElement('img'); image.src = productImages[name]; image.alt = `${name} with KKYASH creations branding`; image.width = 1254; image.height = 1254; image.loading = 'lazy'; image.decoding = 'async';
+    const image = document.createElement('img'); image.src = productImages[name]; image.alt = category === 'stickers' ? `Illustrative mockup of ${name.toLowerCase()}` : `${name} with KKYASH creations branding`; image.width = 1254; image.height = image.width; image.loading = 'lazy'; image.decoding = 'async';
     art.append(image);
+    if (category === 'stickers') {
+      const caption = document.createElement('span'); caption.className = 'tag'; caption.textContent = 'Illustrative mockup'; art.append(caption);
+    }
   } else {
     art.setAttribute('aria-hidden','true');
     art.innerHTML = `<span class="tag">Illustrative design</span><div class="piece ${shape}"><span class="motif">${motif}</span>${words}<small>KKYASH CREATIONS</small></div>`;

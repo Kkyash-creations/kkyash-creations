@@ -27,13 +27,13 @@ for(const [index,expected] of [[1,6],[2,3],[0,9]]){filters[index].listeners.clic
 elements['#search'].value='Telugu';elements['#search'].listeners.input();assert.equal(cards.filter(c=>!c.hidden).length,1);
 elements['#search'].value='no-such-product';elements['#search'].listeners.input();assert.equal(elements['#empty'].hidden,false);
 const expectedPrices=[59,59,59,69,129,229];
-const expectedImages=['58mm-circle-magnet.png','58mm-circle-badge.png','58mm-circle-keychain.png','square-magnet-2x2.png','acrylic-magnet-2-5x3-5.png','acrylic-magnet-4x6.png'];
+const expectedImages=['58mm-circle-magnet.png','58mm-circle-badge.png','58mm-circle-keychain.png','square-magnet-2x2.png','acrylic-magnet-2-5x3-5.png','acrylic-magnet-4x6.png','book-stickers.png','laptop-stickers.png','car-bike-stickers.png'];
 cards.forEach((card,index)=>{
   const body=card.children[1]; const name=body.children[0].textContent;
   const image=card.children[0].children[0];
   if(expectedImages[index]) {
     assert.equal(image.src,`assets/products/${expectedImages[index]}`);
-    assert.ok(fs.existsSync(image.src));assert.ok(image.alt.includes(name));assert.equal(image.loading,'lazy');
+    assert.ok(fs.existsSync(image.src));assert.ok(image.alt.toLowerCase().includes(name.toLowerCase()));assert.equal(image.loading,'lazy');
     const png=fs.readFileSync(image.src);assert.equal(png.subarray(1,4).toString(),'PNG');assert.equal(png.readUInt32BE(16),image.width);assert.equal(png.readUInt32BE(20),image.height);
   } else {assert.equal(image,undefined);}
   const actions=body.children[3].children;const url=new URL(actions[0].href);
