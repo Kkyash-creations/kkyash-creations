@@ -16,14 +16,14 @@ class Element {
 const html=fs.readFileSync('index.html','utf8');
 const elements=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>['#'+m[1],new Element()]));
 elements['#quantity'].value='1'; elements['#product'].value='0';
-const filters=['all','magnets','badges','acrylic'].map(category=>{const e=new Element();e.dataset.filter=category;return e;});
+const filters=['all','keepsakes','stickers'].map(category=>{const e=new Element();e.dataset.filter=category;return e;});
 const groups={'[data-filter]':filters,'[data-instagram]':[new Element()],'[data-whatsapp]':[new Element()]};
 const opened=[];
 const context=vm.createContext({document:{querySelector:s=>{assert.ok(elements[s],s);return elements[s];},querySelectorAll:s=>groups[s]||[],createElement:()=>new Element(),addEventListener(){}},window:{open:(...args)=>opened.push(args),isSecureContext:false},navigator:{},Date,encodeURIComponent});
 vm.runInContext(fs.readFileSync('script.js','utf8'),context);
 const cards=elements['#product-grid'].children;
-assert.equal(cards.length,6); assert.equal(elements['#product'].children.length,6);
-for(const [index,expected] of [[1,2],[2,2],[3,2],[0,6]]){filters[index].listeners.click();assert.equal(cards.filter(c=>!c.hidden).length,expected);}
+assert.equal(cards.length,9); assert.equal(elements['#product'].children.length,9);
+for(const [index,expected] of [[1,6],[2,3],[0,9]]){filters[index].listeners.click();assert.equal(cards.filter(c=>!c.hidden).length,expected);}
 elements['#search'].value='Telugu';elements['#search'].listeners.input();assert.equal(cards.filter(c=>!c.hidden).length,1);
 elements['#search'].value='no-such-product';elements['#search'].listeners.input();assert.equal(elements['#empty'].hidden,false);
 const expectedPrices=[59,59,59,69,129,229];
@@ -50,9 +50,16 @@ cards.forEach((card,index)=>{
   }
 });
 elements['#product'].value='5';elements['#quantity'].value='12';elements['#notes'].value='Photos & gifts 🎁';elements['#order-form'].listeners.submit({preventDefault(){}});
-const message=new URL(opened[0][0]).searchParams.get('text');assert.ok(message.includes('Quantity: 12'));assert.ok(message.includes('Photos & gifts 🎁'));assert.ok(message.includes('Acrylic Magnets 4" x 6"'));assert.ok(message.includes('Per unit price: ₹229.00'));
+const message=new URL(opened[0][0]).searchParams.get('text');assert.ok(message.includes('Quantity: 12'));assert.ok(message.includes('Photos & gifts 🎁'));assert.ok(message.includes('Acrylic Magnets 4 x 6 inches'));assert.ok(message.includes('Per unit price: ₹229.00'));
+for (const [index,name] of [[6,'Customised Book Stickers'],[7,'Customised Laptop Stickers'],[8,'Customised Car & Bike Stickers']]) {
+  elements['#product'].value=String(index);
+  elements['#instagram-order'].listeners.click();
+  assert.ok(elements['#instagram-message'].value.includes(name));
+  assert.ok(!elements['#instagram-message'].value.includes('Per unit price:'));
+  assert.equal(cards[index].dataset.category,'stickers');
+}
 elements['#quantity'].value='0';elements['#order-form'].listeners.submit({preventDefault(){}});assert.equal(opened.length,1);
 elements['#menu'].listeners.click();assert.equal(elements['#menu'].attributes['aria-expanded'],'true');
 for(const match of html.matchAll(/href="#([^"]+)"/g))assert.ok(elements['#'+match[1]],`Missing anchor ${match[1]}`);
 for(const file of ['styles.css','script.js'])assert.ok(fs.existsSync(file));
-console.log('Passed: 6 products, category counts, search/empty state, 6 WhatsApp messages, 6 Instagram messages, inquiry encoding, quantity guard, mobile menu and section anchors.');
+console.log('Passed: 9 products, category counts, search/empty state, 9 WhatsApp messages, 9 Instagram messages, inquiry encoding, quantity guard, mobile menu and section anchors.');

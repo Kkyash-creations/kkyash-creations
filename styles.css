@@ -9,3 +9,6 @@
 .card-body{display:flex;flex-direction:column}.product-price{order:-1;color:var(--teal);font-size:20px;font-weight:600;margin-bottom:12px}.card-actions{margin-top:auto}
 .hero .eyebrow{font-family:Georgia,'Times New Roman',serif;font-size:14px;font-weight:400;letter-spacing:1.5px}
 .brand-logo{display:block;width:240px;max-width:100%;height:auto;object-fit:contain;flex-shrink:0}footer .brand-logo{width:260px;border-radius:6px}@media(max-width:1150px){header .brand-logo{width:190px}}@media(max-width:850px){header .brand-logo{width:210px}}@media(max-width:360px){header .brand-logo{width:185px}}
+
+/* Sticker artwork is illustrative until product images are supplied. */
+.piece.sticker{width:175px;height:125px;border-radius:22px 22px 35px 22px;border:5px solid white;font-size:18px}.piece.sticker:after{content:'';position:absolute;bottom:0;right:0;width:24px;height:24px;background:linear-gradient(135deg,#eee 50%,white 50%);border-radius:0 0 20px 0}

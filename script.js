@@ -8,33 +8,36 @@ const products = [
   ['58mm Circle Magnets','magnets','Classic larger circular fridge magnets with bold visual impact for photos and art.','Custom photos & artwork · Gifting ideas','round','☀','hello, sunshine','#f3e9cf','#efd383','#815328'],
   ['58mm Circle Badges','badges','Standard event & party pin badges with high-visibility front faces.','Personalised for your party or event','round','♡','good together','#efdfd8','#d8937f','#653b34'],
   ['58mm Circle Keychains','badges','Double-sided or front-graphic circular keychains for everyday carry and return gifts.','Your photo, name or graphic · Return gifts','keychain','k.','one of a kind','#dfe8e4','#1a434e','#f0d2a2'],
-  ['Square Magnets 2" x 2"','magnets','Crisp 2" x 2" square magnets for photo grids, modern decor, and English, Telugu and Hindi alphabet learning sets.','Custom photo grids & little learning sets','square','A ఆ','a world of wonder','#e9e5d9','#d5dcc1','#425d4d'],
-  ['Acrylic Magnets 2.5" x 3.5"','acrylic','Glossy, crystal-clear acrylic magnets in a pocket/trading-card proportion for vibrant gifts.','Personalised photos & artwork · A little keepsake','acrylic','✿','bloom with joy','#e1e8e2','#adc5b7','#35594e'],
-  ['Acrylic Magnets 4" x 6"','acrylic','Statement large-format glossy acrylic magnets for portrait photos, milestones, and bold display.','Your favourite portraits & milestones','acrylic','♡','our little story','#eee2df','#d6b4ac','#754d47']
+  ['Square Magnets 2 x 2 inches','magnets','Crisp 2 x 2 inches square magnets for photo grids, modern decor, and English, Telugu and Hindi alphabet learning sets.','Custom photo grids & little learning sets','square','A ఆ','a world of wonder','#e9e5d9','#d5dcc1','#425d4d'],
+  ['Acrylic Magnets 2.5 x 3.5 inches','acrylic','Glossy, crystal-clear acrylic magnets in a pocket/trading-card proportion for vibrant gifts.','Personalised photos & artwork · A little keepsake','acrylic','✿','bloom with joy','#e1e8e2','#adc5b7','#35594e'],
+  ['Acrylic Magnets 4 x 6 inches','acrylic','Statement large-format glossy acrylic magnets for portrait photos, milestones, and bold display.','Your favourite portraits & milestones','acrylic','♡','our little story','#eee2df','#d6b4ac','#754d47'],
+  ['Customised Book Stickers','stickers','Personalise your books with stickers featuring your name, text or custom artwork.','Share your design, size and quantity in chat','sticker','A','this book is mine','#e9e5d9','#d5dcc1','#425d4d'],
+  ['Customised Laptop Stickers','stickers','Make your laptop your own with stickers featuring your text or custom artwork.','Custom designs · Inquire for pricing','sticker','✦','make it yours','#dfe8e4','#1a434e','#f0d2a2'],
+  ['Customised Car & Bike Stickers','stickers','Personalise your car or bike with stickers featuring your text or custom artwork.','Discuss size, placement and material in chat','sticker','✳','your ride, your style','#efdfd8','#d8937f','#653b34']
 ];
 // Confirmed per-unit prices in INR. Products without a supplied price stay unpriced.
 const unitPrices = {
   '58mm Circle Magnets': 59,
   '58mm Circle Badges': 59,
   '58mm Circle Keychains': 59,
-  'Square Magnets 2" x 2"': 69,
-  'Acrylic Magnets 2.5" x 3.5"': 129,
-  'Acrylic Magnets 4" x 6"': 229
+  'Square Magnets 2 x 2 inches': 69,
+  'Acrylic Magnets 2.5 x 3.5 inches': 129,
+  'Acrylic Magnets 4 x 6 inches': 229
 };
 const productImages = {
   '58mm Circle Magnets': 'assets/products/58mm-circle-magnet.png',
   '58mm Circle Badges': 'assets/products/58mm-circle-badge.png',
   '58mm Circle Keychains': 'assets/products/58mm-circle-keychain.png',
-  'Square Magnets 2" x 2"': 'assets/products/square-magnet-2x2.png',
-  'Acrylic Magnets 2.5" x 3.5"': 'assets/products/acrylic-magnet-2-5x3-5.png',
-  'Acrylic Magnets 4" x 6"': 'assets/products/acrylic-magnet-4x6.png'
+  'Square Magnets 2 x 2 inches': 'assets/products/square-magnet-2x2.png',
+  'Acrylic Magnets 2.5 x 3.5 inches': 'assets/products/acrylic-magnet-2-5x3-5.png',
+  'Acrylic Magnets 4 x 6 inches': 'assets/products/acrylic-magnet-4x6.png'
 };
 const formatPrice = price => `₹${price.toFixed(2)}`;
 const priceMessage = name => unitPrices[name] === undefined ? '' : `\nPer unit price: ${formatPrice(unitPrices[name])}\n`;
 const instagramUrl = `https://www.instagram.com/${REPLACE_WITH_INSTAGRAM_HANDLE}/`;
 const whatsappUrl = message => `https://wa.me/${REPLACE_WITH_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 document.querySelectorAll('[data-instagram]').forEach(link => { link.href = instagramUrl; });
-document.querySelectorAll('[data-whatsapp]').forEach(link => { link.href = whatsappUrl('Hello KKYASH creations! I would like to know more about custom keepsakes and launch offers.'); });
+document.querySelectorAll('[data-whatsapp]').forEach(link => { link.href = whatsappUrl('Hello KKYASH creations! I would like to know more about custom keepsakes and custom orders.'); });
 document.querySelector('#event-link').href = whatsappUrl('Hello KKYASH creations! I would like to inquire about custom gift bundles or a live event stall.');
 document.querySelector('#year').textContent = new Date().getFullYear();
 const grid = document.querySelector('#product-grid');
@@ -48,7 +51,7 @@ function showInstagram(message) {
 products.forEach(([name,category,description,note,shape,motif,words,tile,piece,ink],index) => {
   const price = unitPrices[name];
   const option = document.createElement('option'); option.value = String(index); option.textContent = name + (price === undefined ? '' : ` — ${formatPrice(price)} per unit`); select.append(option);
-  const card = document.createElement('article'); card.className = 'card'; card.dataset.category = category; card.dataset.search = `${name} ${description}`.toLowerCase();
+  const card = document.createElement('article'); card.className = 'card'; card.dataset.category = category === 'stickers' ? 'stickers' : 'keepsakes'; card.dataset.search = `${name} ${description} ${card.dataset.category === 'keepsakes' ? 'personalised keepsakes' : 'stickers'}`.toLowerCase();
   const art = document.createElement('div'); art.className = 'product-art'; art.style.setProperty('--tile',tile); art.style.setProperty('--piece',piece); art.style.setProperty('--ink',ink);
   if (productImages[name]) {
     art.className += ' product-photo';
@@ -56,7 +59,7 @@ products.forEach(([name,category,description,note,shape,motif,words,tile,piece,i
     art.append(image);
   } else {
     art.setAttribute('aria-hidden','true');
-    art.innerHTML = `<span class="tag">${category === 'acrylic' ? 'Acrylic collection' : 'Make it personal'}</span><div class="piece ${shape}"><span class="motif">${motif}</span>${words}<small>KKYASH CREATIONS</small></div>`;
+    art.innerHTML = `<span class="tag">Illustrative design</span><div class="piece ${shape}"><span class="motif">${motif}</span>${words}<small>KKYASH CREATIONS</small></div>`;
   }
   const body = document.createElement('div'); body.className = 'card-body';
   const title = document.createElement('h3'); title.textContent = name;
@@ -77,7 +80,7 @@ let currentFilter = 'all';
 function filterProducts() {
   const query = document.querySelector('#search').value.trim().toLowerCase(); let count = 0;
   grid.querySelectorAll('.card').forEach(card => { card.hidden = !((currentFilter === 'all' || card.dataset.category === currentFilter) && card.dataset.search.includes(query)); if(!card.hidden) count++; });
-  document.querySelector('#results').textContent = `${count} ${count === 1 ? 'keepsake' : 'keepsakes'} to make your own`;
+  document.querySelector('#results').textContent = `${count} ${count === 1 ? 'product' : 'products'} to make your own`;
   document.querySelector('#empty').hidden = count !== 0;
 }
 document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click',() => {
